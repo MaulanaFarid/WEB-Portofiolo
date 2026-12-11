@@ -2,15 +2,19 @@
 const year = document.getElementById('year');
 year.textContent = new Date().getFullYear();
 
-// Lightbox
+// Lightbox with Diagram Caption Support
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = lightbox.querySelector('.lightbox-img');
+const lightboxCaption = document.getElementById('lightbox-caption');
 const lightboxClose = lightbox.querySelector('.lightbox-close');
 
 document.querySelectorAll('.lightbox-trigger').forEach(img => {
   img.addEventListener('click', () => {
     lightboxImg.src = img.src;
     lightboxImg.alt = img.alt;
+    const captionText = img.getAttribute('data-caption') || img.alt;
+    lightboxCaption.innerHTML = captionText;
+    lightboxCaption.style.display = captionText ? 'block' : 'none';
     lightbox.classList.add('active');
     document.body.style.overflow = 'hidden';
   });
@@ -22,13 +26,13 @@ function closeLightbox() {
 }
 
 lightboxClose.addEventListener('click', closeLightbox);
-lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
-document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeLightbox(); });
+lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
 // Scroll reveal animation
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
-    if(entry.isIntersecting) {
+    if (entry.isIntersecting) {
       entry.target.style.opacity = '1';
       entry.target.style.transform = 'translateY(0)';
     }
