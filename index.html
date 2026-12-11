@@ -13,27 +13,75 @@
   <meta name="theme-color" content="#0f1724" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <style>
+    .project-photos {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 16px !important;
+      margin: 12px 0 16px 0 !important;
+      align-items: center !important;
+    }
+    .photo-item {
+      position: relative !important;
+      display: inline-block !important;
+      width: 180px !important;
+      height: 130px !important;
+    }
+    .project-photos img,
+    .photo-item img {
+      width: 180px !important;
+      height: 130px !important;
+      max-width: 180px !important;
+      max-height: 130px !important;
+      object-fit: cover !important;
+      object-position: top center !important;
+      border-radius: 12px !important;
+      border: 3px solid #fff !important;
+      box-shadow: 0 0 0 5px #3b82f6, 0 4px 16px rgba(59,130,246,0.18) !important;
+      display: block !important;
+      cursor: pointer !important;
+    }
+    .photo-badge {
+      position: absolute !important;
+      bottom: 6px !important;
+      left: 6px !important;
+      right: 6px !important;
+      background: rgba(11, 18, 32, 0.88) !important;
+      color: #6EE7B7 !important;
+      font-size: 10px !important;
+      font-weight: 600 !important;
+      padding: 3px 6px !important;
+      border-radius: 6px !important;
+      text-align: center !important;
+      pointer-events: none !important;
+    }
+    .project-video {
+      width: 180px !important;
+      height: 130px !important;
+      object-fit: cover !important;
+      border-radius: 12px !important;
+      border: 3px solid #fff !important;
+      box-shadow: 0 0 0 5px #3b82f6, 0 4px 16px rgba(59,130,246,0.18) !important;
+    }
+    .actions .btn {
+      padding: 7px 12px !important;
+      font-size: 13px !important;
+      white-space: nowrap !important;
+    }
+    @media (max-width: 480px) {
+      .photo-item,
+      .project-photos img,
+      .photo-item img,
+      .project-video {
+        width: 140px !important;
+        height: 105px !important;
+        max-width: 140px !important;
+        max-height: 105px !important;
+      }
+    }
+  </style>
 </head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <div>
-        <h1 class="name">MAULANA FARID FATIN</h1>
-        <p class="subtitle">Universitas Ibn Khaldun Bogor</p>
-        <p class="role">Project &amp; Digital Business Enthusiast</p>
-      </div>
-      <nav class="nav-links">
-        <a href="#summary">Summary</a>
-        <a href="#experience">Experience &amp; Projects</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="actions">
-        <a class="btn btn-outline" href="CV.pdf" target="_blank" rel="noopener noreferrer">📄 View CV</a>
-        <a class="btn" href="CV.pdf" download>⬇ Download CV</a>
-      </div>
-    </div>
-  </header>
 
   <main class="container">
     <section class="profile">
@@ -67,7 +115,6 @@
           <li>Google Apps Script</li>
           <li>Visual Studio Code</li>
           <li>Microsoft Office</li>
-          <li>HTML, CSS &amp; JavaScript</li>
         </ul>
 
         <h2 style="margin-top: 20px;">Education</h2>
@@ -86,53 +133,43 @@
         <section id="experience">
           <h2>Work Experience &amp; Projects</h2>
 
-          <!-- UPDATED WITH PT WAHANA INTAN NUSANTARA ("HIROTO MOTOR") -->
+          <!-- UNIFORM SIZE WITH ALL OTHER PROJECTS -->
           <article class="job">
-            <h3>Digital Marketing Intern PT Wahana Intan Nusantara ("Hiroto Motor")</h3>
+            <h3>Digital Marketing Intern — PT Wahana Intan Nusantara ("Hiroto Motor")</h3>
             <p class="muted">Digital Marketing Division | Oct 2026 - Feb 2027</p>
             
-                        <div class="dashboard-grid">
-              <figure class="dashboard-card">
+            <div class="project-photos">
+              <div class="photo-item">
                 <img 
                   src="Dashboard-1.png" 
-                  alt="Dashboard 1 - Live Streaming KPI & Branch Leaderboard" 
+                  alt="Diagram 1: Live Streaming & Branch Leaderboard" 
                   class="lightbox-trigger"
                   data-caption="<strong>Diagram 1 — Live Streaming KPI &amp; Branch Leaderboard:</strong> Tracks total live sessions (497), total streaming duration (21,858 minutes), and branch ranking leaderboard across Hiroto Motor, Yadea, Tailg, and Winmolis showrooms." />
-                <figcaption>
-                  <strong>Diagram 1: Live Streaming &amp; Branch Leaderboard</strong>
-                  <span>Monitors total live sessions (497), duration (21,858 mins), and branch ranking across showrooms.</span>
-                </figcaption>
-              </figure>
+                <span class="photo-badge">Diagram 1: Live Streaming</span>
+              </div>
 
-              <figure class="dashboard-card">
+              <div class="photo-item">
                 <img 
                   src="Dashboard-2.png" 
-                  alt="Dashboard 2 - Instagram Performance & Reach Analytics" 
+                  alt="Diagram 2: Instagram Performance Analytics" 
                   class="lightbox-trigger"
                   data-caption="<strong>Diagram 2 — Instagram Performance &amp; Reach Analytics:</strong> Monitors post reach, impressions, likes, comments, and follower growth trends to evaluate campaign effectiveness." />
-                <figcaption>
-                  <strong>Diagram 2: Instagram Performance Analytics</strong>
-                  <span>Tracks reach, impressions, likes, comments, and audience engagement across Instagram campaigns.</span>
-                </figcaption>
-              </figure>
+                <span class="photo-badge">Diagram 2: Instagram</span>
+              </div>
 
-              <figure class="dashboard-card">
+              <div class="photo-item">
                 <img 
                   src="Dashboard-3.png" 
-                  alt="Dashboard 3 - TikTok Video Views & Engagement Metrics" 
+                  alt="Diagram 3: TikTok Video & Content Performance" 
                   class="lightbox-trigger"
                   data-caption="<strong>Diagram 3 — TikTok Video &amp; Engagement Metrics:</strong> Analyzes short-form video views, watch retention, shares, and content leaderboard performance to optimize digital strategy." />
-                <figcaption>
-                  <strong>Diagram 3: TikTok Video &amp; Content Performance</strong>
-                  <span>Analyzes video views, retention, shares, and top-performing content metrics on TikTok.</span>
-                </figcaption>
-              </figure>
+                <span class="photo-badge">Diagram 3: TikTok</span>
+              </div>
             </div>
-
 
             <ul>
               <li>Managed and developed digital content to increase brand awareness and audience engagement via Instagram and TikTok.</li>
-              <li>Developed a web-based Digital Marketing Analytics Dashboard to monitor and visualize social media and live streaming performance in real time.</li>
+              <li>Developed a web-based Digital Marketing Analytics Dashboard to monitor and visualize social media and live streaming performance in real time (<strong>Diagram 1:</strong> Live Streaming &amp; Branch KPIs, <strong>Diagram 2:</strong> Instagram Reach &amp; Engagement, <strong>Diagram 3:</strong> TikTok Video Performance).</li>
               <li>Monitored and evaluated content performance based on key digital metrics, including reach, views, likes, comments, shares, and engagement rate.</li>
             </ul>
           </article>
