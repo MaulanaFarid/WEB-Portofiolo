@@ -1,50 +1,67 @@
 // Year
 const year = document.getElementById('year');
-year.textContent = new Date().getFullYear();
+if (year) {
+  year.textContent = new Date().getFullYear();
+}
 
 // Lightbox with Diagram Caption Support
 const lightbox = document.getElementById('lightbox');
-const lightboxImg = lightbox.querySelector('.lightbox-img');
+const lightboxImg = lightbox ? lightbox.querySelector('.lightbox-img') : null;
 const lightboxCaption = document.getElementById('lightbox-caption');
-const lightboxClose = lightbox.querySelector('.lightbox-close');
+const lightboxClose = lightbox ? lightbox.querySelector('.lightbox-close') : null;
 
 document.querySelectorAll('.lightbox-trigger').forEach(img => {
   img.addEventListener('click', () => {
+    if (!lightbox || !lightboxImg) return;
     lightboxImg.src = img.src;
     lightboxImg.alt = img.alt;
     const captionText = img.getAttribute('data-caption') || img.alt;
-    lightboxCaption.innerHTML = captionText;
-    lightboxCaption.style.display = captionText ? 'block' : 'none';
+    if (lightboxCaption) {
+      lightboxCaption.innerHTML = captionText;
+      lightboxCaption.style.display = captionText ? 'block' : 'none';
+    }
     lightbox.classList.add('active');
     document.body.style.overflow = 'hidden';
   });
 });
 
 function closeLightbox() {
+  if (!lightbox) return;
   lightbox.classList.remove('active');
   document.body.style.overflow = '';
 }
 
-lightboxClose.addEventListener('click', closeLightbox);
-lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+if (lightbox) {
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+}
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
-// Scroll reveal animation
-const observer = new IntersectionObserver((entries) => {
+// Safe Scroll Reveal Animation (Only targets individual cards, never outer wrappers)
+const observer = new IntersectionObserver((entries, obs) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.style.opacity = '1';
       entry.target.style.transform = 'translateY(0)';
+      obs.unobserve(entry.target);
     }
   });
-}, { threshold: 0.1 });
+}, { threshold: 0.02, rootMargin: '0px 0px -20px 0px' });
 
-document.querySelectorAll('.job, section').forEach(el => {
+document.querySelectorAll('.job').forEach(el => {
   el.style.opacity = '0';
-  el.style.transform = 'translateY(20px)';
-  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  el.style.transform = 'translateY(16px)';
+  el.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
   observer.observe(el);
 });
+
+// Fallback: Ensure all elements are visible after 800ms even on small/tall viewports
+setTimeout(() => {
+  document.querySelectorAll('.job').forEach(el => {
+    el.style.opacity = '1';
+    el.style.transform = 'translateY(0)';
+  });
+}, 800);
 
 // Video autoplay on viewport (optimized)
 const videoStates = new WeakMap();
